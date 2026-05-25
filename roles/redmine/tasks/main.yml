@@ -1,0 +1,14 @@
+- name: Create directory
+  file:
+    path: /opt/redmine
+    state: directory
+
+- name: Copy docker compose
+  template:
+    src: docker-compose.yml.j2
+    dest: /opt/redmine/docker-compose.yml
+
+- name: Run containers
+  shell: docker-compose up -d
+  args:
+    chdir: /opt/redmine

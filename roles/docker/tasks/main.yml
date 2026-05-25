@@ -1,0 +1,19 @@
+- name: Update apt
+  apt:
+    update_cache: yes
+
+- name: Install packages
+  apt:
+    name:
+      - docker.io
+      - docker-compose
+      - nginx
+      - python3-pip
+      - python3-docker
+    state: present
+
+- name: Start docker
+  service:
+    name: docker
+    state: started
+    enabled: yes

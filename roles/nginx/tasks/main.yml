@@ -1,0 +1,20 @@
+- name: Copy nginx config
+  template:
+    src: redmine.conf.j2
+    dest: /etc/nginx/sites-available/redmine.conf
+
+- name: Enable config
+  file:
+    src: /etc/nginx/sites-available/redmine.conf
+    dest: /etc/nginx/sites-enabled/redmine.conf
+    state: link
+
+- name: Remove default config
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+
+- name: Restart nginx
+  service:
+    name: nginx
+    state: restarted
